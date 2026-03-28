@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDFAM — Institut des Droits des Femmes d'Afrique et du Monde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --noir: #0E0B14;
+  --deep: #1A1424;
+  --violet: #6B3FA0;
+  --violet2: #8B5CC8;
+  --gold: #C8913A;
+  --gold2: #E8B04A;
+  --cream: #F7F3EC;
+  --warm: #EDE5D8;
+  --text: #F0EBE3;
+  --muted: #9B8FA8;
+  --faint: #5C5468;
+  --border: rgba(200,145,58,0.2);
+  --glass: rgba(255,255,255,0.04);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--noir);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+}
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--deep);}
+::-webkit-scrollbar-thumb{background:var(--violet);border-radius:2px;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 60px;
+  background:rgba(14,11,20,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:padding 0.3s;
+}
+.nav-brand{
+  display:flex;align-items:center;gap:14px;
+  text-decoration:none;
+}
+.nav-logo-mark{
+  width:38px;height:38px;
+  border:1.5px solid var(--gold);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.nav-logo-mark svg{width:20px;height:20px;}
+.nav-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;font-weight:600;
+  color:var(--cream);
+  letter-spacing:0.5px;
+  line-height:1.2;
+}
+.nav-name span{display:block;font-size:10px;font-weight:400;color:var(--gold);letter-spacing:2px;text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:32px;}
+.nav-links a{
+  font-size:12px;font-weight:400;
+  color:var(--muted);letter-spacing:1px;
+  text-transform:uppercase;text-decoration:none;
+  transition:color 0.2s;
+  cursor:pointer;
+}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{
+  background:var(--gold);
+  color:var(--noir)!important;
+  padding:10px 22px!important;
+  border-radius:2px;
+  font-weight:500!important;
+  transition:background 0.2s!important;
+}
+.nav-cta:hover{background:var(--gold2)!important;}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;
+  padding:120px 60px 80px;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 60%, rgba(107,63,160,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 30%, rgba(200,145,58,0.1) 0%, transparent 60%),
+    var(--noir);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(200,145,58,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,145,58,0.04) 1px, transparent 1px);
+  background-size:80px 80px;
+}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px;}
+.hero-eyebrow{
+  font-size:11px;font-weight:400;
+  letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:28px;
+  display:flex;align-items:center;justify-content:center;gap:16px;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:'';display:block;
+  width:40px;height:1px;background:var(--gold);opacity:0.5;
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,7vw,96px);
+  font-weight:700;
+  line-height:0.95;
+  letter-spacing:-2px;
+  color:var(--cream);
+  margin-bottom:12px;
+}
+.hero-title em{
+  font-style:italic;
+  color:var(--gold);
+}
+.hero-subtitle{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(18px,2.5vw,26px);
+  font-weight:400;font-style:italic;
+  color:var(--muted);
+  margin-bottom:48px;
+  line-height:1.5;
+}
+.hero-actions{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:80px;}
+.btn-primary{
+  background:var(--gold);color:var(--noir);
+  padding:16px 40px;border-radius:2px;
+  font-size:13px;font-weight:500;letter-spacing:1px;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;border:none;
+  transition:all 0.2s;display:inline-block;
+}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);}
+.btn-outline{
+  border:1px solid var(--faint);color:var(--muted);
+  padding:16px 40px;border-radius:2px;
+  font-size:13px;font-weight:400;letter-spacing:1px;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;background:transparent;
+  transition:all 0.2s;display:inline-block;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.hero-stats{
+  display:flex;align-items:center;justify-content:center;gap:0;
+  border-top:1px solid var(--border);
+  padding-top:48px;width:100%;max-width:700px;margin:0 auto;
+}
+.hero-stat{
+  flex:1;text-align:center;
+  padding:0 40px;
+}
+.hero-stat:not(:last-child){border-right:1px solid var(--border);}
+.hero-stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:48px;font-weight:700;
+  color:var(--gold);line-height:1;
+  margin-bottom:8px;
+}
+.hero-stat-label{font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;}
+
+/* GREETING BANNER */
+.greeting-bar{
+  background:var(--deep);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:16px 60px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.greeting-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-style:italic;color:var(--cream);
+}
+.greeting-text strong{color:var(--gold);font-style:normal;}
+.greeting-meta{
+  display:flex;align-items:center;gap:24px;
+  font-size:12px;color:var(--muted);letter-spacing:0.5px;
+}
+.greeting-meta span{display:flex;align-items:center;gap:6px;}
+
+/* SECTIONS */
+section{padding:100px 60px;}
+.section-label{
+  font-size:11px;font-weight:400;
+  letter-spacing:4px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px;
+  display:flex;align-items:center;gap:12px;
+}
+.section-label::before{content:'';display:block;width:24px;height:1px;background:var(--gold);}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,4vw,56px);
+  font-weight:700;line-height:1.1;
+  color:var(--cream);
+  margin-bottom:20px;
+}
+.section-title em{font-style:italic;color:var(--gold);}
+.section-body{
+  font-size:16px;color:var(--muted);
+  line-height:1.8;max-width:580px;
+}
+
+/* MISSION */
+.mission{background:var(--deep);}
+.mission-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:100px;align-items:center;
+  max-width:1200px;margin:0 auto;
+}
+.mission-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,3vw,42px);
+  font-weight:400;font-style:italic;
+  color:var(--cream);line-height:1.4;
+  border-left:2px solid var(--gold);
+  padding-left:32px;
+  margin-top:40px;
+}
+.mission-pillars{display:flex;flex-direction:column;gap:24px;margin-top:40px;}
+.pillar{
+  display:flex;gap:20px;align-items:flex-start;
+  padding:24px;
+  border:1px solid var(--border);
+  border-radius:4px;
+  background:var(--glass);
+  transition:border-color 0.3s,background 0.3s;
+  cursor:default;
+}
+.pillar:hover{border-color:var(--gold);background:rgba(200,145,58,0.04);}
+.pillar-icon{
+  width:40px;height:40px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);
+  color:var(--gold);font-size:18px;
+}
+.pillar-title{font-size:14px;font-weight:500;color:var(--cream);margin-bottom:4px;letter-spacing:0.5px;}
+.pillar-text{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* TÉMOIGNAGES */
+.temoignages{background:var(--noir);}
+.temoignages-inner{max-width:1200px;margin:0 auto;}
+.temoignages-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:60px;}
+.violence-types{
+  display:flex;flex-wrap:wrap;gap:10px;
+  margin-bottom:48px;
+}
+.vtype{
+  padding:8px 20px;
+  border:1px solid var(--faint);
+  border-radius:2px;
+  font-size:12px;color:var(--muted);
+  letter-spacing:0.5px;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.vtype:hover,.vtype.active{
+  border-color:var(--gold);color:var(--gold);
+  background:rgba(200,145,58,0.06);
+}
+.temoignages-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+.tcard{
+  background:var(--deep);
+  border:1px solid var(--border);
+  padding:32px;border-radius:4px;
+  transition:border-color 0.3s,transform 0.3s;
+  cursor:pointer;
+  position:relative;overflow:hidden;
+}
+.tcard::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:var(--violet);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.3s;
+}
+.tcard:hover{border-color:var(--violet);transform:translateY(-4px);}
+.tcard:hover::before{transform:scaleX(1);}
+.tcard-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.tcard-anon{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.tcard-time{font-size:11px;color:var(--faint);}
+.tcard-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:17px;font-style:italic;
+  color:var(--cream);line-height:1.6;
+  margin-bottom:20px;
+}
+.tcard-footer{display:flex;align-items:center;justify-content:space-between;}
+.tcard-tag{
+  font-size:10px;padding:4px 12px;
+  border:1px solid var(--faint);color:var(--muted);
+  letter-spacing:1px;text-transform:uppercase;
+}
+.tcard-reacts{font-size:12px;color:var(--faint);}
+
+.temoigner-cta{
+  margin-top:60px;
+  background:var(--deep);
+  border:1px solid var(--border);
+  padding:48px;border-radius:4px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:40px;
+}
+.temoigner-cta-text{max-width:500px;}
+.temoigner-cta-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;font-weight:700;
+  color:var(--cream);margin-bottom:8px;
+}
+.temoigner-cta-sub{font-size:14px;color:var(--muted);line-height:1.6;}
+
+/* DROITS */
+.droits{background:var(--deep);}
+.droits-inner{max-width:1200px;margin:0 auto;}
+.droits-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  margin-top:60px;
+}
+.droit-card{
+  background:var(--deep);
+  padding:32px 28px;
+  cursor:pointer;
+  transition:background 0.2s;
+  position:relative;
+}
+.droit-card:hover{background:rgba(107,63,160,0.1);}
+.droit-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:48px;font-weight:700;
+  color:rgba(200,145,58,0.15);
+  line-height:1;margin-bottom:12px;
+}
+.droit-title{
+  font-size:14px;font-weight:500;color:var(--cream);
+  margin-bottom:8px;letter-spacing:0.5px;
+}
+.droit-text{font-size:12px;color:var(--muted);line-height:1.6;}
+.droit-arrow{
+  position:absolute;bottom:28px;right:28px;
+  color:var(--faint);font-size:16px;
+  transition:color 0.2s,transform 0.2s;
+}
+.droit-card:hover .droit-arrow{color:var(--gold);transform:translate(4px,-4px);}
+
+/* STATS */
+.stats-sec{background:var(--noir);}
+.stats-inner{max-width:1200px;margin:0 auto;}
+.stats-big-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:48px;align-items:start;
+  margin-top:60px;
+}
+.stat-featured{
+  background:var(--violet);
+  padding:60px;border-radius:4px;
+}
+.stat-featured-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:96px;font-weight:700;
+  color:var(--gold2);line-height:1;
+  margin-bottom:16px;
+}
+.stat-featured-label{font-size:16px;color:rgba(255,255,255,0.8);line-height:1.5;margin-bottom:8px;}
+.stat-featured-source{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:1px;}
+.stats-mini{display:flex;flex-direction:column;gap:16px;}
+.stat-mini-card{
+  background:var(--deep);border:1px solid var(--border);
+  padding:24px 28px;border-radius:4px;
+  display:flex;align-items:center;gap:24px;
+}
+.stat-mini-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:36px;font-weight:700;color:var(--gold);
+  flex-shrink:0;min-width:80px;
+}
+.stat-mini-info{}
+.stat-mini-label{font-size:13px;color:var(--cream);margin-bottom:4px;}
+.stat-mini-trend{font-size:11px;color:var(--muted);}
+.bars{margin-top:48px;}
+.bar-section-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:24px;}
+.bar-row{margin-bottom:18px;}
+.bar-row-top{display:flex;justify-content:space-between;margin-bottom:6px;}
+.bar-label{font-size:13px;color:var(--cream);}
+.bar-pct{font-size:13px;color:var(--gold);}
+.bar-track{height:2px;background:var(--faint);border-radius:1px;}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--gold));border-radius:1px;transition:width 1s ease;}
+
+/* ACTUALITÉS */
+.actualites{background:var(--deep);}
+.actualites-inner{max-width:1200px;margin:0 auto;}
+.actu-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:24px;margin-top:60px;
+}
+.actu-card{
+  background:var(--noir);
+  border:1px solid var(--border);
+  border-radius:4px;overflow:hidden;
+  cursor:pointer;
+  transition:border-color 0.3s;
+}
+.actu-card:hover{border-color:var(--gold);}
+.actu-card-img{
+  height:220px;
+  background:linear-gradient(135deg,var(--violet) 0%,var(--deep) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:48px;
+}
+.actu-card:nth-child(2) .actu-card-img{background:linear-gradient(135deg,#2D1B4E 0%,var(--deep) 100%);}
+.actu-card:nth-child(3) .actu-card-img{height:auto;display:none;}
+.actu-card-body{padding:28px;}
+.actu-card-tag{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:12px;
+}
+.actu-card-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:700;
+  color:var(--cream);line-height:1.3;margin-bottom:10px;
+}
+.actu-card:not(:first-child) .actu-card-title{font-size:16px;}
+.actu-card-text{font-size:13px;color:var(--muted);line-height:1.7;}
+.actu-card-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 28px;border-top:1px solid var(--border);
+  font-size:11px;color:var(--faint);
+}
+.actu-list{display:flex;flex-direction:column;gap:0;}
+.actu-list-item{
+  padding:20px 28px;border-bottom:1px solid var(--border);
+  cursor:pointer;transition:background 0.2s;
+}
+.actu-list-item:hover{background:rgba(200,145,58,0.04);}
+.actu-list-tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--violet2);margin-bottom:6px;}
+.actu-list-title{font-size:13px;color:var(--cream);line-height:1.4;margin-bottom:4px;}
+.actu-list-date{font-size:11px;color:var(--faint);}
+
+/* ECONOMIE SOCIALE */
+.economie{background:var(--noir);}
+.economie-inner{max-width:1200px;margin:0 auto;}
+.economie-intro{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;margin-bottom:80px;
+}
+.cohortes-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:2px;
+  background:var(--border);border:1px solid var(--border);
+}
+.cohorte-card{
+  background:var(--deep);padding:40px 32px;
+  cursor:pointer;transition:background 0.2s;
+  position:relative;
+}
+.cohorte-card:hover{background:rgba(107,63,160,0.12);}
+.cohorte-icon{font-size:32px;margin-bottom:20px;}
+.cohorte-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:700;color:var(--cream);
+  margin-bottom:10px;
+}
+.cohorte-text{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:20px;}
+.cohorte-meta{
+  display:flex;align-items:center;gap:16px;
+  font-size:11px;color:var(--faint);
+  border-top:1px solid var(--border);
+  padding-top:16px;
+}
+.cohorte-status{
+  padding:4px 12px;font-size:10px;
+  letter-spacing:1px;text-transform:uppercase;
+}
+.status-open{background:rgba(107,63,160,0.2);color:var(--violet2);}
+.status-coming{background:rgba(200,145,58,0.1);color:var(--gold);}
+
+.booking-cta{
+  margin-top:60px;
+  border:1px solid var(--gold);
+  padding:60px;border-radius:4px;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;
+  align-items:center;
+  background:rgba(200,145,58,0.03);
+}
+.booking-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:42px;font-weight:700;color:var(--cream);
+  line-height:1.2;margin-bottom:16px;
+}
+.booking-title em{font-style:italic;color:var(--gold);}
+.booking-text{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:32px;}
+.booking-form{display:flex;flex-direction:column;gap:16px;}
+.booking-input{
+  background:var(--deep);
+  border:1px solid var(--border);
+  padding:14px 18px;border-radius:2px;
+  font-family:'DM Sans',sans-serif;font-size:14px;
+  color:var(--cream);outline:none;
+  transition:border-color 0.2s;
+  width:100%;
+}
+.booking-input:focus{border-color:var(--gold);}
+.booking-input::placeholder{color:var(--faint);}
+.booking-select{
+  background:var(--deep);
+  border:1px solid var(--border);
+  padding:14px 18px;border-radius:2px;
+  font-family:'DM Sans',sans-serif;font-size:14px;
+  color:var(--muted);outline:none;width:100%;
+  appearance:none;cursor:pointer;
+}
+
+/* IA */
+.ia-section{background:var(--deep);}
+.ia-inner{max-width:1200px;margin:0 auto;}
+.ia-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start;margin-top:60px;}
+.ia-chat{
+  background:var(--noir);
+  border:1px solid var(--border);
+  border-radius:4px;overflow:hidden;
+}
+.ia-chat-header{
+  padding:16px 24px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+}
+.ia-status{width:8px;height:8px;border-radius:50%;background:#4CAF50;animation:pulse3 2s infinite;}
+@keyframes pulse3{0%,100%{opacity:1}50%{opacity:0.4}}
+.ia-chat-title{font-size:13px;color:var(--cream);font-weight:500;}
+.ia-chat-sub{font-size:11px;color:var(--muted);}
+.ia-messages{padding:24px;display:flex;flex-direction:column;gap:16px;min-height:320px;}
+.ia-msg{max-width:85%;}
+.ia-msg-bot{
+  background:var(--deep);border:1px solid var(--border);
+  padding:14px 18px;border-radius:2px 12px 12px 12px;
+  font-size:14px;color:var(--text);line-height:1.6;
+}
+.ia-msg-user{
+  background:var(--violet);
+  padding:14px 18px;border-radius:12px 2px 12px 12px;
+  font-size:14px;color:#fff;line-height:1.6;
+  align-self:flex-end;
+  margin-left:auto;
+}
+.ia-input-bar{
+  padding:16px 24px;border-top:1px solid var(--border);
+  display:flex;gap:10px;
+}
+.ia-input{
+  flex:1;background:var(--deep);
+  border:1px solid var(--border);
+  padding:12px 16px;border-radius:2px;
+  font-family:'DM Sans',sans-serif;font-size:13px;
+  color:var(--cream);outline:none;
+}
+.ia-input:focus{border-color:var(--gold);}
+.ia-send{
+  background:var(--gold);border:none;
+  padding:12px 20px;border-radius:2px;
+  color:var(--noir);cursor:pointer;font-size:14px;
+  transition:background 0.2s;
+}
+.ia-send:hover{background:var(--gold2);}
+.ia-features{display:flex;flex-direction:column;gap:24px;}
+.ia-feature{
+  display:flex;gap:20px;align-items:flex-start;
+  padding:28px;background:var(--noir);
+  border:1px solid var(--border);border-radius:4px;
+  transition:border-color 0.3s;
+}
+.ia-feature:hover{border-color:var(--gold);}
+.ia-feature-icon{
+  width:44px;height:44px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);
+  font-size:20px;
+}
+.ia-feature-title{font-size:14px;font-weight:500;color:var(--cream);margin-bottom:6px;}
+.ia-feature-text{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* INSCRIPTION */
+.inscription{background:var(--noir);}
+.inscription-inner{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;
+}
+.inscription-form-card{
+  background:var(--deep);
+  border:1px solid var(--border);
+  padding:48px;border-radius:4px;
+}
+.form-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;font-weight:700;color:var(--cream);
+  margin-bottom:8px;
+}
+.form-sub{font-size:13px;color:var(--muted);margin-bottom:32px;line-height:1.6;}
+.form-tabs{display:flex;gap:0;margin-bottom:28px;border:1px solid var(--border);}
+.form-tab{
+  flex:1;padding:12px;text-align:center;
+  font-size:12px;letter-spacing:1px;text-transform:uppercase;
+  color:var(--muted);cursor:pointer;transition:all 0.2s;
+  border:none;background:transparent;
+}
+.form-tab.active{background:var(--gold);color:var(--noir);}
+.form-group{margin-bottom:16px;}
+.form-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:block;}
+.form-input{
+  width:100%;background:var(--noir);
+  border:1px solid var(--border);
+  padding:13px 16px;border-radius:2px;
+  font-family:'DM Sans',sans-serif;font-size:14px;
+  color:var(--cream);outline:none;transition:border-color 0.2s;
+}
+.form-input:focus{border-color:var(--gold);}
+.form-input::placeholder{color:var(--faint);}
+.form-note{font-size:11px;color:var(--faint);margin-top:6px;line-height:1.5;}
+.form-btn{
+  width:100%;background:var(--gold);color:var(--noir);
+  border:none;padding:16px;border-radius:2px;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;
+  letter-spacing:1px;text-transform:uppercase;cursor:pointer;
+  margin-top:8px;transition:background 0.2s;
+}
+.form-btn:hover{background:var(--gold2);}
+.inscription-info{}
+.trust-items{display:flex;flex-direction:column;gap:24px;margin-top:40px;}
+.trust-item{
+  display:flex;gap:16px;align-items:flex-start;
+  padding-bottom:24px;border-bottom:1px solid var(--border);
+}
+.trust-item:last-child{border-bottom:none;}
+.trust-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:36px;font-weight:700;color:var(--gold);
+  flex-shrink:0;line-height:1;
+}
+.trust-title{font-size:14px;font-weight:500;color:var(--cream);margin-bottom:4px;}
+.trust-text{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* FOOTER */
+footer{
+  background:var(--deep);
+  border-top:1px solid var(--border);
+  padding:60px;
+}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:60px;margin-bottom:48px;
+}
+.footer-brand-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-weight:700;color:var(--cream);
+  margin-bottom:8px;
+}
+.footer-brand-tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.footer-brand-text{font-size:13px;color:var(--muted);line-height:1.7;}
+.footer-col-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+.footer-links{display:flex;flex-direction:column;gap:10px;}
+.footer-links a{font-size:13px;color:var(--faint);text-decoration:none;transition:color 0.2s;cursor:pointer;}
+.footer-links a:hover{color:var(--gold);}
+.footer-bottom{
+  border-top:1px solid var(--border);padding-top:28px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:12px;color:var(--faint);
+}
+
+/* MODALS */
+.modal-overlay{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(14,11,20,0.92);
+  backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;
+  padding:40px;
+}
+.modal-overlay.open{display:flex;animation:fadeIn2 0.3s ease;}
+@keyframes fadeIn2{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--deep);
+  border:1px solid var(--border);
+  border-radius:4px;
+  max-width:600px;width:100%;
+  max-height:85vh;overflow-y:auto;
+  padding:48px;
+  animation:slideUp2 0.3s ease;
+}
+@keyframes slideUp2{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-close{
+  position:absolute;top:20px;right:24px;
+  background:none;border:none;color:var(--muted);
+  font-size:20px;cursor:pointer;
+}
+.modal-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:36px;font-weight:700;color:var(--cream);
+  margin-bottom:8px;
+}
+.modal-sub{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:32px;}
+.modal-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.modal-tag{
+  padding:6px 16px;border:1px solid var(--faint);
+  border-radius:2px;font-size:12px;color:var(--muted);
+  cursor:pointer;transition:all 0.15s;letter-spacing:0.5px;
+}
+.modal-tag.sel{background:var(--violet);color:#fff;border-color:var(--violet);}
+.modal-textarea{
+  width:100%;background:var(--noir);
+  border:1px solid var(--border);
+  padding:16px;border-radius:2px;
+  font-family:'DM Sans',sans-serif;font-size:14px;
+  color:var(--cream);outline:none;resize:none;height:130px;
+  transition:border-color 0.2s;line-height:1.7;
+}
+.modal-textarea:focus{border-color:var(--gold);}
+.modal-anon-note{
+  display:flex;align-items:center;gap:10px;
+  margin:16px 0;padding:12px 16px;
+  background:rgba(107,63,160,0.1);border:1px solid rgba(107,63,160,0.3);
+  border-radius:2px;font-size:12px;color:var(--muted);
+}
+.modal-btn{
+  width:100%;background:var(--gold);color:var(--noir);
+  border:none;padding:16px;border-radius:2px;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;
+  letter-spacing:1px;text-transform:uppercase;cursor:pointer;
+  transition:background 0.2s;margin-top:8px;
+}
+.modal-btn:hover{background:var(--gold2);}
+
+/* ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:16px 24px;}
+  .nav-links{display:none;}
+  section{padding:70px 24px;}
+  .hero{padding:100px 24px 60px;}
+  .greeting-bar{padding:14px 24px;flex-direction:column;gap:8px;text-align:center;}
+  .mission-inner,.stats-big-grid,.economie-intro,.inscription-inner,.ia-layout,.actu-grid,.booking-cta{grid-template-columns:1fr;}
+  .droits-grid{grid-template-columns:repeat(2,1fr);}
+  .temoignages-grid,.cohortes-grid{grid-template-columns:1fr;}
+  .hero-stats{flex-direction:column;gap:24px;}
+  .hero-stat{border-right:none!important;border-bottom:1px solid var(--border);padding-bottom:24px;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .temoignages-header{flex-direction:column;align-items:flex-start;gap:20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-brand" href="#hero">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" color="#C8913A">
+        <circle cx="10" cy="8" r="5"/>
+        <line x1="10" y1="13" x2="10" y2="19"/>
+        <line x1="7" y1="17" x2="13" y2="17"/>
+        <path d="M10 5L9 8H10L9 11" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="nav-name">IDFAM<span>Institut des Droits des Femmes</span></div>
+  </a>
+  <div class="nav-links">
+    <a onclick="scrollTo('mission')">Mission</a>
+    <a onclick="scrollTo('temoignages')">Témoigner</a>
+    <a onclick="scrollTo('droits')">Mes Droits</a>
+    <a onclick="scrollTo('stats')">Statistiques</a>
+    <a onclick="scrollTo('actualites')">Actualités</a>
+    <a onclick="scrollTo('economie')">Cohortes</a>
+    <a onclick="openModal('inscription')" class="nav-cta">Rejoindre</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Institut des Droits des Femmes d'Afrique et du Monde</div>
+    <h1 class="hero-title">Connaître.<br><em>Témoigner.</em><br>Changer.</h1>
+    <p class="hero-subtitle">La première plateforme institutionnelle panafricaine<br>qui transforme les témoignages en leviers de justice.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" onclick="openModal('inscription')">Rejoindre l'Institut</a>
+      <a class="btn-outline" onclick="scrollTo('mission')">Découvrir la mission</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="stat1">0</div>
+        <div class="hero-stat-label">Femmes actives</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="stat2">0</div>
+        <div class="hero-stat-label">Pays couverts</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" id="stat3">0</div>
+        <div class="hero-stat-label">Témoignages cette semaine</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GREETING BAR (logged in simulation) -->
+<div class="greeting-bar">
+  <div class="greeting-text">Bonsoir, <strong>Chère membre</strong> — bienvenue à l'IDFAM 🌺</div>
+  <div class="greeting-meta">
+    <span>📅 <span id="current-date"></span></span>
+    <span>📍 Abidjan, Côte d'Ivoire</span>
+    <span>🟢 38 247 membres en ligne</span>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="mission-inner">
+    <div class="fade-in">
+      <div class="section-label">Notre mission</div>
+      <h2 class="section-title">Une institution<br>au service de la <em>justice</em></h2>
+      <div class="mission-quote">"L'IDFAM transforme chaque témoignage en donnée, chaque donnée en preuve, chaque preuve en loi."</div>
+    </div>
+    <div class="fade-in">
+      <p class="section-body" style="margin-bottom:32px;">L'Institut des Droits des Femmes d'Afrique et du Monde est une organisation indépendante qui connecte les femmes, les organismes féministes et les institutions pour accélérer l'évolution des droits.</p>
+      <div class="mission-pillars">
+        <div class="pillar">
+          <div class="pillar-icon">⚖️</div>
+          <div><div class="pillar-title">Témoigner en sécurité</div><div class="pillar-text">Identité vérifiée, publication anonyme. Chaque femme peut parler sans crainte de représailles.</div></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🌍</div>
+          <div><div class="pillar-title">Organismes partenaires</div><div class="pillar-text">Les organisations féministes sélectionnées contribuent au plaidoyer juridique et aux réformes.</div></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">📊</div>
+          <div><div class="pillar-title">Données au service des lois</div><div class="pillar-text">Nos statistiques alimentent les rapports présentés aux gouvernements et à l'ONU.</div></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🎓</div>
+          <div><div class="pillar-title">Autonomisation économique</div><div class="pillar-text">Cohortes de formation, emploi, entrepreneuriat — parce que les droits incluent l'indépendance financière.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="temoignages" id="temoignages">
+  <div class="temoignages-inner">
+    <div class="temoignages-header fade-in">
+      <div>
+        <div class="section-label">Témoignages anonymes</div>
+        <h2 class="section-title">Ta voix <em>compte</em></h2>
+      </div>
+      <a class="btn-primary" onclick="openModal('temoigner')">Témoigner maintenant</a>
+    </div>
+
+    <div class="violence-types fade-in">
+      <div class="vtype active">Tout</div>
+      <div class="vtype" onclick="setVtype(this)">Harcèlement sexuel</div>
+      <div class="vtype" onclick="setVtype(this)">Violence physique</div>
+      <div class="vtype" onclick="setVtype(this)">Violence verbale</div>
+      <div class="vtype" onclick="setVtype(this)">Violence économique</div>
+      <div class="vtype" onclick="setVtype(this)">Violence numérique</div>
+      <div class="vtype" onclick="setVtype(this)">Violence émotionnelle</div>
+      <div class="vtype" onclick="setVtype(this)">Sisterhood</div>
+      <div class="vtype" onclick="setVtype(this)">Vol & Héritage</div>
+      <div class="vtype" onclick="setVtype(this)">Politique & Travail</div>
+    </div>
+
+    <div class="temoignages-grid fade-in">
+      <div class="tcard">
+        <div class="tcard-meta"><span class="tcard-anon">● Anonyme · Abidjan</span><span class="tcard-time">Il y a 2h</span></div>
+        <p class="tcard-text">« J'ai été licenciée pendant ma grossesse. Mon patron a appelé ça une "restructuration". J'étais la seule enceinte. Je n'avais aucun recours jusqu'à ce que je trouve l'IDFAM. »</p>
+        <div class="tcard-footer"><span class="tcard-tag">Emploi</span><span class="tcard-reacts">💜 142 · 💬 23</span></div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-meta"><span class="tcard-anon">● Anonyme · Dakar</span><span class="tcard-time">Il y a 5h</span></div>
+        <p class="tcard-text">« À l'aéroport, on m'a empêchée de partir avec mon bébé parce que je n'avais pas l'autorisation écrite de mon mari. Nous vivons ensemble, heureux. »</p>
+        <div class="tcard-footer"><span class="tcard-tag">Autorité parentale</span><span class="tcard-reacts">💜 387 · 💬 61</span></div>
+      </div>
+      <div class="tcard" style="border-color:rgba(107,63,160,0.4);">
+        <div class="tcard-meta"><span class="tcard-anon" style="color:#4CAF50;">✓ Victoire · Abidjan</span><span class="tcard-time">Il y a 2 jours</span></div>
+        <p class="tcard-text">« Grâce aux informations et au soutien de l'IDFAM, j'ai gagné le premier procès pour harcèlement sexuel de Côte d'Ivoire. »</p>
+        <div class="tcard-footer"><span class="tcard-tag" style="border-color:#4CAF50;color:#4CAF50;">✓ Victoire</span><span class="tcard-reacts">🎉 1.2K · 💬 156</span></div>
+      </div>
+    </div>
+
+    <div class="temoigner-cta fade-in">
+      <div class="temoigner-cta-text">
+        <div class="temoigner-cta-title">Chaque témoignage devient une preuve.</div>
+        <div class="temoigner-cta-sub">L'inscription vérifie ton identité une seule fois. Après, tu publies anonymement. Ta traçabilité protège la cause — pas ton identité.</div>
+      </div>
+      <a class="btn-primary" onclick="openModal('temoigner')">Écrire mon témoignage →</a>
+    </div>
+  </div>
+</section>
+
+<!-- DROITS -->
+<section class="droits" id="droits">
+  <div class="droits-inner">
+    <div class="fade-in">
+      <div class="section-label">Encyclopédie juridique</div>
+      <h2 class="section-title">Connaître ses <em>droits</em></h2>
+      <p class="section-body">Des fiches claires, mises à jour par des juristes partenaires, disponibles par pays et par thématique.</p>
+    </div>
+    <div class="droits-grid fade-in">
+      <div class="droit-card"><div class="droit-num">01</div><div class="droit-title">Féminisme & Intersectionnalité</div><div class="droit-text">Comprendre les fondements du mouvement et les discriminations croisées.</div><div class="droit-arrow">↗</div></div>
+      <div class="droit-card"><div class="droit-num">02</div><div class="droit-title">Autorité parentale</div><div class="droit-text">Tes droits sur tes enfants au Sénégal, Cameroun, Côte d'Ivoire, RDC.</div><div class="droit-arrow">↗</div></div>
+      <div class="droit-card"><div class="droit-num">03</div><div class="droit-title">Harcèlement sexuel</div><div class="droit-text">Définitions légales, procédures de plainte, délais par pays.</div><div class="droit-arrow">↗</div></div>
+      <div class="droit-card"><div class="droit-num">04</div><div class="droit-title">Biens du ménage</div><div class="droit-text">Qui administre les biens ? Tes droits face à l'Art. 1421 et équivalents.</div><div class="droit-arrow">↗</div></div>
+      <div class="droit-card"><div class="droit-num">05</div><div class="droit-title">Héritage & Succession</div><div class="droit-text">Les inégalités successorales et comment les contester juridiquement.</div><div class="droit-arrow">↗</div></div>
+      <div class="droit-card"><div class="droit-num">06</div><div class="droit-title">Violence domestique</div><div class="droit-text">Définitions légales, refuges, recours d'urgence disponibles.</div><div class="droit-arrow">↗</div></div>
+      <div class="droit-card"><div class="droit-num">07</div><div class="droit-title">Droits au travail</div><div class="droit-text">Congé maternité, égalité salariale, licenciement abusif.</div><div class="droit-arrow">↗</div></div>
+      <div class="droit-card"><div class="droit-num">08</div><div class="droit-title">Participation politique</div><div class="droit-text">Quotas, parité, accès aux mandats électifs en Afrique francophone.</div><div class="droit-arrow">↗</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATISTIQUES -->
+<section class="stats-sec" id="stats">
+  <div class="stats-inner">
+    <div class="fade-in">
+      <div class="section-label">Données & Recherche</div>
+      <h2 class="section-title">Les chiffres qui<br><em>ne mentent pas</em></h2>
+    </div>
+    <div class="stats-big-grid fade-in">
+      <div>
+        <div class="stat-featured">
+          <div class="stat-featured-num">68%</div>
+          <div class="stat-featured-label">des femmes d'Afrique sub-saharienne ont subi au moins une violence physique ou sexuelle dans leur vie</div>
+          <div class="stat-featured-source">ONU Femmes · Rapport Afrique 2024</div>
+        </div>
+        <div class="bars" style="margin-top:32px;">
+          <div class="bar-section-title">Violences déclarées par pays (%)</div>
+          <div class="bar-row"><div class="bar-row-top"><span class="bar-label">RDC</span><span class="bar-pct">74%</span></div><div class="bar-track"><div class="bar-fill" style="width:0%" data-width="74%"></div></div></div>
+          <div class="bar-row"><div class="bar-row-top"><span class="bar-label">Mali</span><span class="bar-pct">71%</span></div><div class="bar-track"><div class="bar-fill" style="width:0%" data-width="71%"></div></div></div>
+          <div class="bar-row"><div class="bar-row-top"><span class="bar-label">Cameroun</span><span class="bar-pct">65%</span></div><div class="bar-track"><div class="bar-fill" style="width:0%" data-width="65%"></div></div></div>
+          <div class="bar-row"><div class="bar-row-top"><span class="bar-label">Côte d'Ivoire</span><span class="bar-pct">61%</span></div><div class="bar-track"><div class="bar-fill" style="width:0%" data-width="61%"></div></div></div>
+          <div class="bar-row"><div class="bar-row-top"><span class="bar-label">Sénégal</span><span class="bar-pct">55%</span></div><div class="bar-track"><div class="bar-fill" style="width:0%" data-width="55%"></div></div></div>
+        </div>
+      </div>
+      <div class="stats-mini">
+        <div class="stat-mini-card"><div class="stat-mini-num">4%</div><div class="stat-mini-info"><div class="stat-mini-label">Affaires jugées en faveur des victimes</div><div class="stat-mini-trend">↑ +0.3 pts en 2024 — progrès lent</div></div></div>
+        <div class="stat-mini-card"><div class="stat-mini-num">52%</div><div class="stat-mini-info"><div class="stat-mini-label">Cas de violence non signalés</div><div class="stat-mini-trend">↓ -8% depuis 2022 — grâce aux plateformes</div></div></div>
+        <div class="stat-mini-card"><div class="stat-mini-num">23</div><div class="stat-mini-info"><div class="stat-mini-label">Pays africains avec loi antiviolence conjugale</div><div class="stat-mini-trend">↑ +3 pays en 2024</div></div></div>
+        <div class="stat-mini-card"><div class="stat-mini-num">1/3</div><div class="stat-mini-info"><div class="stat-mini-label">Féminicides non résolus en justice</div><div class="stat-mini-trend">Impunité systémique persistante</div></div></div>
+        <div class="stat-mini-card"><div class="stat-mini-num">18%</div><div class="stat-mini-info"><div class="stat-mini-label">Femmes parlementaires en Afrique de l'Ouest</div><div class="stat-mini-trend">Objectif parité : encore loin</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTUALITÉS -->
+<section class="actualites" id="actualites">
+  <div class="actualites-inner">
+    <div class="fade-in">
+      <div class="section-label">Actualités & Avancées</div>
+      <h2 class="section-title">Le mouvement<br><em>avance</em></h2>
+    </div>
+    <div class="actu-grid fade-in">
+      <div class="actu-card">
+        <div class="actu-card-img">⚖️</div>
+        <div class="actu-card-body">
+          <div class="actu-card-tag">Victoire juridique</div>
+          <div class="actu-card-title">Premier procès pour harcèlement sexuel gagné en Côte d'Ivoire — une décision historique</div>
+          <div class="actu-card-text">Les organisations féministes partenaires de l'IDFAM ont accompagné la plaignante pendant 14 mois. Le tribunal a condamné l'agresseur à 18 mois de prison avec sursis et 2 millions FCFA de dommages. Un précédent qui change tout.</div>
+        </div>
+        <div class="actu-card-footer"><span>Mars 2025 · Abidjan</span><span>Lire →</span></div>
+      </div>
+      <div class="actu-card">
+        <div class="actu-card-img">🏛️</div>
+        <div class="actu-card-body">
+          <div class="actu-card-tag">Réforme législative</div>
+          <div class="actu-card-title">Le Sénégal examine une réforme de l'autorité parentale partagée</div>
+          <div class="actu-card-text">Suite au plaidoyer de 28 organisations féministes, l'Assemblée nationale sénégalaise a inscrit la réforme à son agenda 2025.</div>
+        </div>
+        <div class="actu-card-footer"><span>Fév. 2025 · Dakar</span><span>Lire →</span></div>
+      </div>
+      <div>
+        <div class="actu-list">
+          <div class="actu-list-item"><div class="actu-list-tag">Cameroun</div><div class="actu-list-title">Art. 228 contesté : des militantes portent la réforme du délai de remariage au Parlement</div><div class="actu-list-date">Janv. 2025</div></div>
+          <div class="actu-list-item"><div class="actu-list-tag">RDC</div><div class="actu-list-title">Fondation Mukwege : 3 000 nouvelles victimes accompagnées en 2024</div><div class="actu-list-date">Déc. 2024</div></div>
+          <div class="actu-list-item"><div class="actu-list-tag">Bénin</div><div class="actu-list-title">Les violences gynécologiques intégrées au système national de collecte de données</div><div class="actu-list-date">Nov. 2024</div></div>
+          <div class="actu-list-item"><div class="actu-list-tag">UA</div><div class="actu-list-title">Agenda 2063 : objectif parité 50/50 dans toutes les institutions africaines</div><div class="actu-list-date">Oct. 2024</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉCONOMIE SOCIALE -->
+<section class="economie" id="economie">
+  <div class="economie-inner">
+    <div class="economie-intro fade-in">
+      <div>
+        <div class="section-label">Économie sociale & Cohortes</div>
+        <h2 class="section-title">L'autonomie,<br>c'est aussi<br><em>financière</em></h2>
+      </div>
+      <div>
+        <p class="section-body">Les droits sans indépendance économique restent fragiles. L'IDFAM organise des cohortes structurées avec des professionnels certifiés, financées par des organismes partenaires et des dons.</p>
+        <div style="margin-top:32px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted);">
+            <span style="color:var(--gold);">→</span> Les entreprises bookent directement sur la plateforme
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted);">
+            <span style="color:var(--gold);">→</span> L'IDFAM sélectionne les professionnels et organise les cohortes
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted);">
+            <span style="color:var(--gold);">→</span> Les dons permettent l'accès gratuit pour les femmes vulnérables
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cohortes-grid fade-in">
+      <div class="cohorte-card">
+        <div class="cohorte-icon">💰</div>
+        <div class="cohorte-title">Éducation financière</div>
+        <div class="cohorte-text">Budget personnel, épargne, investissement, crédit — reprendre le contrôle de son argent en 8 semaines.</div>
+        <div class="cohorte-meta"><span class="cohorte-status status-open">Ouvert</span><span>8 sem. · En ligne</span><span>142 inscrits</span></div>
+      </div>
+      <div class="cohorte-card">
+        <div class="cohorte-icon">💼</div>
+        <div class="cohorte-title">Marché de l'emploi</div>
+        <div class="cohorte-text">CV, entretiens, négociation salariale, réseautage — décrocher le poste qu'on mérite.</div>
+        <div class="cohorte-meta"><span class="cohorte-status status-open">Ouvert</span><span>6 sem. · Hybride</span><span>89 inscrits</span></div>
+      </div>
+      <div class="cohorte-card">
+        <div class="cohorte-icon">🚀</div>
+        <div class="cohorte-title">Entrepreneuriat féminin</div>
+        <div class="cohorte-text">De l'idée au business plan : lancer son activité avec les bons outils et le bon réseau.</div>
+        <div class="cohorte-meta"><span class="cohorte-status status-coming">Bientôt</span><span>10 sem. · Présentiel</span><span>Liste d'attente</span></div>
+      </div>
+      <div class="cohorte-card">
+        <div class="cohorte-icon">⚖️</div>
+        <div class="cohorte-title">Droit pour toutes</div>
+        <div class="cohorte-text">Formation juridique accessible — comprendre ses droits sans être avocate.</div>
+        <div class="cohorte-meta"><span class="cohorte-status status-open">Ouvert</span><span>4 sem. · En ligne</span><span>203 inscrits</span></div>
+      </div>
+      <div class="cohorte-card">
+        <div class="cohorte-icon">💻</div>
+        <div class="cohorte-title">Compétences numériques</div>
+        <div class="cohorte-text">Tech, réseaux sociaux, protection en ligne — maîtriser le digital pour se protéger et avancer.</div>
+        <div class="cohorte-meta"><span class="cohorte-status status-open">Ouvert</span><span>6 sem. · En ligne</span><span>67 inscrits</span></div>
+      </div>
+      <div class="cohorte-card">
+        <div class="cohorte-icon">🏥</div>
+        <div class="cohorte-title">Santé & Bien-être</div>
+        <div class="cohorte-text">Santé reproductive, psychologie, nutrition — prendre soin de soi comme acte féministe.</div>
+        <div class="cohorte-meta"><span class="cohorte-status status-coming">Bientôt</span><span>5 sem. · Hybride</span><span>Liste d'attente</span></div>
+      </div>
+    </div>
+
+    <div class="booking-cta fade-in">
+      <div>
+        <div class="booking-title">Vous êtes une<br><em>entreprise</em> ou un organisme ?</div>
+        <div class="booking-text">Financez une cohorte, sponsorisez des formations, ou offrez des places à des femmes vulnérables. L'IDFAM s'occupe de tout : sélection des professionnels, logistique, suivi des bénéficiaires.</div>
+        <a class="btn-primary" onclick="openModal('booking')">Réserver une cohorte →</a>
+      </div>
+      <div class="booking-form">
+        <input class="booking-input" placeholder="Nom de l'organisation" />
+        <input class="booking-input" placeholder="Email de contact" />
+        <select class="booking-select">
+          <option value="">Sélectionner une cohorte</option>
+          <option>Éducation financière</option>
+          <option>Marché de l'emploi</option>
+          <option>Entrepreneuriat féminin</option>
+          <option>Droit pour toutes</option>
+          <option>Programme sur mesure</option>
+        </select>
+        <input class="booking-input" placeholder="Nombre de places souhaitées" type="number" />
+        <button class="btn-primary" style="border:none;cursor:pointer;width:100%;">Envoyer la demande</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IA -->
+<section class="ia-section" id="ia">
+  <div class="ia-inner">
+    <div class="fade-in">
+      <div class="section-label">Assistante juridique IA</div>
+      <h2 class="section-title">Tes questions.<br><em>Nos réponses.</em></h2>
+      <p class="section-body" style="margin-bottom:0;">Disponible 24h/24, dans 14 pays, en français. Formée sur les codes civils et pénaux d'Afrique francophone.</p>
+    </div>
+    <div class="ia-layout fade-in">
+      <div class="ia-chat">
+        <div class="ia-chat-header">
+          <div class="ia-status"></div>
+          <div><div class="ia-chat-title">Assistante IDFAM</div><div class="ia-chat-sub">En ligne · Répond en moins de 10 secondes</div></div>
+        </div>
+        <div class="ia-messages" id="ia-messages">
+          <div class="ia-msg">
+            <div class="ia-msg-bot">Bonjour 🌺 Je suis l'assistante juridique de l'IDFAM. Je connais les droits des femmes dans 14 pays d'Afrique francophone.<br><br>Comment puis-je t'aider aujourd'hui ?</div>
+          </div>
+        </div>
+        <div class="ia-input-bar">
+          <input class="ia-input" id="ia-input" placeholder="Pose ta question juridique..." onkeydown="if(event.key==='Enter')sendIA()"/>
+          <button class="ia-send" onclick="sendIA()">→</button>
+        </div>
+      </div>
+      <div class="ia-features">
+        <div class="ia-feature">
+          <div class="ia-feature-icon">🔒</div>
+          <div><div class="ia-feature-title">Anonyme & confidentielle</div><div class="ia-feature-text">Aucune conversation n'est enregistrée avec ton identité. Tu parles librement.</div></div>
+        </div>
+        <div class="ia-feature">
+          <div class="ia-feature-icon">⚖️</div>
+          <div><div class="ia-feature-title">14 codes juridiques</div><div class="ia-feature-text">Formée sur les lois de Côte d'Ivoire, Sénégal, Cameroun, RDC, Bénin, Mali, Togo, Burkina et 6 autres pays.</div></div>
+        </div>
+        <div class="ia-feature">
+          <div class="ia-feature-icon">📋</div>
+          <div><div class="ia-feature-title">Démarches concrètes</div><div class="ia-feature-text">Elle ne t'explique pas la loi en théorie — elle te dit quoi faire, à qui aller, dans quel délai.</div></div>
+        </div>
+        <div class="ia-feature">
+          <div class="ia-feature-icon">🤝</div>
+          <div><div class="ia-feature-title">Orientation vers des avocates</div><div class="ia-feature-text">Si ta situation nécessite un·e professionnel·le, elle te met en contact avec notre réseau partenaire.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSCRIPTION -->
+<section class="inscription" id="inscription">
+  <div class="inscription-inner">
+    <div class="fade-in">
+      <div class="section-label">Rejoindre l'Institut</div>
+      <h2 class="section-title">Une identité<br>vérifiée,<br>une voix <em>libre</em></h2>
+      <p class="section-body" style="margin-bottom:48px;">Tu t'inscris une fois avec ta pièce d'identité ou via un organisme partenaire. Ensuite, tu publies toujours anonymement. Ta traçabilité protège la cause, pas ton identité.</p>
+      <div class="trust-items">
+        <div class="trust-item"><div class="trust-num">01</div><div><div class="trust-title">Vérification unique</div><div class="trust-text">Pièce d'identité ou validation par un organisme partenaire. Une seule fois.</div></div></div>
+        <div class="trust-item"><div class="trust-num">02</div><div><div class="trust-title">Publication toujours anonyme</div><div class="trust-text">Ton nom n'apparaît jamais. Ni dans tes témoignages, ni dans les statistiques.</div></div></div>
+        <div class="trust-item"><div class="trust-num">03</div><div><div class="trust-title">Données chiffrées</div><div class="trust-text">Chiffrement de bout en bout. Serveurs en Europe. Conformité RGPD et loi africaine.</div></div></div>
+        <div class="trust-item"><div class="trust-num">04</div><div><div class="trust-title">Organismes sélectionnés</div><div class="trust-text">Les organisations partenaires passent par un processus de sélection rigoureux avant d'accéder à la plateforme.</div></div></div>
+      </div>
+    </div>
+    <div class="inscription-form-card fade-in">
+      <div class="form-title">Créer mon compte</div>
+      <div class="form-sub">Gratuit · Anonyme après inscription · 3 minutes</div>
+      <div class="form-tabs">
+        <button class="form-tab active" onclick="switchTab(this,'femme')">Je suis une femme</button>
+        <button class="form-tab" onclick="switchTab(this,'organisme')">Je suis un organisme</button>
+      </div>
+      <div id="tab-femme">
+        <div class="form-group"><label class="form-label">Prénom</label><input class="form-input" placeholder="Ton prénom (visible uniquement pour toi)" /></div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="Email confidentiel" /></div>
+        <div class="form-group"><label class="form-label">Pays</label><input class="form-input" placeholder="Ton pays de résidence" /></div>
+        <div class="form-group"><label class="form-label">Vérification d'identité</label>
+          <select class="form-input" style="cursor:pointer;appearance:none;">
+            <option value="">Choisir une méthode</option>
+            <option>Pièce d'identité nationale</option>
+            <option>Passeport</option>
+            <option>Via un organisme partenaire</option>
+          </select>
+          <div class="form-note">⚡ Ta pièce est vérifiée une fois puis supprimée. Ton identité n'est jamais associée à tes publications.</div>
+        </div>
+        <button class="form-btn" onclick="submitForm()">Créer mon compte sécurisé →</button>
+      </div>
+      <div id="tab-organisme" style="display:none;">
+        <div class="form-group"><label class="form-label">Nom de l'organisme</label><input class="form-input" placeholder="Nom officiel de l'organisation" /></div>
+        <div class="form-group"><label class="form-label">Contact responsable</label><input class="form-input" placeholder="Prénom et nom" /></div>
+        <div class="form-group"><label class="form-label">Email institutionnel</label><input class="form-input" type="email" placeholder="contact@organisation.org" /></div>
+        <div class="form-group"><label class="form-label">Pays d'opération</label><input class="form-input" placeholder="Un ou plusieurs pays" /></div>
+        <div class="form-group"><label class="form-label">Type d'organisme</label>
+          <select class="form-input" style="cursor:pointer;appearance:none;">
+            <option value="">Sélectionner</option>
+            <option>ONG féministe</option>
+            <option>Association de femmes juristes</option>
+            <option>Fondation</option>
+            <option>Institution académique</option>
+            <option>Organisation internationale</option>
+          </select>
+        </div>
+        <div class="form-note" style="margin-bottom:16px;">📋 Les organismes passent par un processus de sélection de 5 à 10 jours. Tu recevras une réponse par email.</div>
+        <button class="form-btn" onclick="submitForm()">Soumettre la candidature →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">IDFAM</div>
+        <div class="footer-brand-tag">Institut des Droits des Femmes d'Afrique et du Monde</div>
+        <div class="footer-brand-text">Plateforme institutionnelle de témoignages, de connaissance juridique et d'autonomisation économique des femmes d'Afrique francophone et du monde.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Institut</div>
+        <div class="footer-links">
+          <a onclick="scrollTo('mission')">Notre mission</a>
+          <a>Organismes partenaires</a>
+          <a>Conseil scientifique</a>
+          <a>Rapports annuels</a>
+          <a>Presse & Médias</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Plateforme</div>
+        <div class="footer-links">
+          <a onclick="scrollTo('temoignages')">Témoigner</a>
+          <a onclick="scrollTo('droits')">Mes droits</a>
+          <a onclick="scrollTo('stats')">Statistiques</a>
+          <a onclick="scrollTo('actualites')">Actualités</a>
+          <a onclick="scrollTo('economie')">Cohortes</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <a>contact@idfam.org</a>
+          <a>Abidjan, Côte d'Ivoire</a>
+          <a>Partenariats</a>
+          <a>Dons & Financement</a>
+          <a>Politique de confidentialité</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 IDFAM — Institut des Droits des Femmes d'Afrique et du Monde. Tous droits réservés.</span>
+      <span style="color:var(--gold);">Fondé à Abidjan, Treichville ✦</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL TÉMOIGNER -->
+<div class="modal-overlay" id="modal-temoigner">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close" onclick="closeModal('temoigner')">✕</button>
+    <div class="modal-title">Mon témoignage</div>
+    <div class="modal-sub">Anonyme, sécurisé, sans jugement. Ton identité vérifiée ne sera jamais associée à cette publication.</div>
+    <div style="margin-bottom:16px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);">Type de violence</div>
+    <div class="modal-tags">
+      <div class="modal-tag" onclick="toggleTag(this)">Harcèlement sexuel</div>
+      <div class="modal-tag" onclick="toggleTag(this)">Violence physique</div>
+      <div class="modal-tag" onclick="toggleTag(this)">Violence verbale</div>
+      <div class="modal-tag" onclick="toggleTag(this)">Violence économique</div>
+      <div class="modal-tag" onclick="toggleTag(this)">Violence numérique</div>
+      <div class="modal-tag" onclick="toggleTag(this)">Violence émotionnelle</div>
+      <div class="modal-tag" onclick="toggleTag(this)">Sisterhood / Soutien</div>
+      <div class="modal-tag" onclick="toggleTag(this)">Emploi & Travail</div>
+      <div class="modal-tag" onclick="toggleTag(this)">Famille & Héritage</div>
+      <div class="modal-tag" onclick="toggleTag(this)">Politique</div>
+    </div>
+    <textarea class="modal-textarea" placeholder="Décris ce qui s'est passé — dans tes propres mots, à ton rythme. Il n'y a pas de mauvaise façon de témoigner."></textarea>
+    <div class="modal-anon-note">🔒 Publication 100% anonyme · Ton IP n'est pas enregistrée · Données chiffrées</div>
+    <button class="modal-btn" onclick="submitTemoignage()">Publier anonymement →</button>
+  </div>
+</div>
+
+<!-- MODAL INSCRIPTION -->
+<div class="modal-overlay" id="modal-inscription">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close" onclick="closeModal('inscription')">✕</button>
+    <div class="modal-title">Rejoindre l'IDFAM</div>
+    <div class="modal-sub">Crée ton compte en 3 minutes. Gratuit. Sécurisé. Anonyme après vérification.</div>
+    <div class="form-tabs" style="margin-bottom:24px;">
+      <button class="form-tab active" onclick="switchTab(this,'mfemme')">Je suis une femme</button>
+      <button class="form-tab" onclick="switchTab(this,'morganisme')">Je suis un organisme</button>
+    </div>
+    <div id="tab-mfemme">
+      <div class="form-group"><label class="form-label">Prénom</label><input class="form-input" placeholder="Ton prénom" /></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="Confidentiel" /></div>
+      <div class="form-group"><label class="form-label">Pays</label><input class="form-input" placeholder="Pays de résidence" /></div>
+      <div class="form-group"><label class="form-label">Vérification</label>
+        <select class="form-input" style="cursor:pointer;appearance:none;">
+          <option>Pièce d'identité nationale</option>
+          <option>Passeport</option>
+          <option>Via organisme partenaire</option>
+        </select>
+      </div>
+      <button class="modal-btn" onclick="submitForm()">Créer mon compte →</button>
+    </div>
+    <div id="tab-morganisme" style="display:none;">
+      <div class="form-group"><label class="form-label">Nom de l'organisme</label><input class="form-input" placeholder="Nom officiel" /></div>
+      <div class="form-group"><label class="form-label">Email institutionnel</label><input class="form-input" type="email" placeholder="contact@org.org" /></div>
+      <div class="form-group"><label class="form-label">Type</label>
+        <select class="form-input" style="cursor:pointer;appearance:none;">
+          <option>ONG féministe</option><option>Association juristes</option><option>Fondation</option><option>Institution</option>
+        </select>
+      </div>
+      <button class="modal-btn" onclick="submitForm()">Soumettre la candidature →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// DATE
+const now = new Date();
+document.getElementById('current-date').textContent = now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+// COUNTER ANIMATION
+function animateCounter(el, target, suffix='') {
+  let start = 0;
+  const dur = 2000;
+  const step = target / (dur / 16);
+  const timer = setInterval(() => {
+    start += step;
+    if (start >= target) { start = target; clearInterval(timer); }
+    el.textContent = Math.floor(start).toLocaleString('fr-FR') + suffix;
+  }, 16);
+}
+
+// SCROLL ANIMATIONS
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Bars animation
+      e.target.querySelectorAll('.bar-fill[data-width]').forEach(b => {
+        setTimeout(() => b.style.width = b.dataset.width, 300);
+      });
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Hero stats
+setTimeout(() => {
+  animateCounter(document.getElementById('stat1'), 38247);
+  animateCounter(document.getElementById('stat2'), 14);
+  animateCounter(document.getElementById('stat3'), 2847);
+}, 500);
+
+// NAVIGATION
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+// MODALS
+function openModal(id) {
+  document.getElementById('modal-'+id)?.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById('modal-'+id)?.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) { m.classList.remove('open'); document.body.style.overflow = ''; } });
+});
+
+// TABS
+function switchTab(btn, tabId) {
+  const parent = btn.closest('.form-tabs').parentElement;
+  parent.querySelectorAll('.form-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const prefix = tabId.startsWith('m') ? 'tab-m' : 'tab-';
+  const cleanId = tabId.startsWith('m') ? tabId.slice(1) : tabId;
+  parent.querySelectorAll('[id^="tab-"]').forEach(t => t.style.display = 'none');
+  const target = document.getElementById('tab-' + tabId);
+  if (target) target.style.display = 'block';
+}
+
+// TAGS
+function toggleTag(el) { el.classList.toggle('sel'); }
+
+// VIOLENCE TYPES
+function setVtype(el) {
+  document.querySelectorAll('.vtype').forEach(v => v.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// FORMS
+function submitForm() {
+  const modal = document.querySelector('.modal-overlay.open');
+  if (modal) { modal.classList.remove('open'); document.body.style.overflow = ''; }
+  toast('✓ Inscription enregistrée — tu recevras un email de confirmation');
+}
+function submitTemoignage() {
+  closeModal('temoigner');
+  toast('✓ Témoignage publié anonymement — merci pour ton courage');
+}
+
+function toast(msg) {
+  const t = document.createElement('div');
+  t.style.cssText = 'position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--noir);padding:14px 28px;border-radius:2px;font-size:13px;font-weight:500;z-index:9999;letter-spacing:0.5px;box-shadow:0 8px 32px rgba(0,0,0,0.4);';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 4000);
+}
+
+// IA CHAT
+const iaResponses = {
+  default: "Je comprends ta situation. Pour te répondre précisément, pourrais-tu me dire dans quel pays tu te trouves et quel type de problème tu rencontres — emploi, famille, violence, héritage ?",
+  harcèlement: "Le harcèlement sexuel est un délit pénal en Côte d'Ivoire depuis 2024.\n\n📋 Démarches :\n1. Documenter chaque incident (date, lieu, témoins)\n2. Signaler à l'Inspection du Travail\n3. Porter plainte au commissariat\n\nVeux-tu que je t'explique la procédure de plainte en détail ?",
+  licencier: "Le licenciement pendant la grossesse est illégal selon le Code du travail.\n\n⚡ Agis dans les 3 mois :\n1. Demande les motifs par écrit\n2. Contacte l'Inspection du Travail\n3. Tu bénéficies de 14 semaines de congé maternité payé\n\nVeux-tu le modèle de lettre de contestation ?",
+  héritage: "En droit successoral d'Afrique de l'Ouest, les inégalités entre fils et filles sont encore fréquentes selon le droit coutumier. Le droit civil offre plus de protection.\n\nQuel pays te concerne ? Je peux te donner les articles précis.",
+};
+
+function sendIA() {
+  const input = document.getElementById('ia-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  addIAMsg(text, 'user');
+  setTimeout(() => {
+    const lower = text.toLowerCase();
+    let resp = iaResponses.default;
+    if (lower.includes('harcèl') || lower.includes('harcel')) resp = iaResponses.harcèlement;
+    else if (lower.includes('licenci') || lower.includes('grossesse') || lower.includes('emploi')) resp = iaResponses.licencier;
+    else if (lower.includes('hérit') || lower.includes('succession')) resp = iaResponses.héritage;
+    addIAMsg(resp, 'bot');
+  }, 1200);
+}
+
+function addIAMsg(text, type) {
+  const area = document.getElementById('ia-messages');
+  const wrap = document.createElement('div');
+  wrap.className = 'ia-msg';
+  const msg = document.createElement('div');
+  msg.className = type === 'bot' ? 'ia-msg-bot' : 'ia-msg-user';
+  msg.style.whiteSpace = 'pre-wrap';
+  msg.textContent = text;
+  if (type === 'user') wrap.style.alignSelf = 'flex-end';
+  wrap.appendChild(msg);
+  area.appendChild(wrap);
+  area.scrollTop = area.scrollHeight;
+}
+
+document.getElementById('ia-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') sendIA();
+});
+</script>
+</body>
+</html>
